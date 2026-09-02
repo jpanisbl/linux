@@ -109,3 +109,13 @@
 		line-name = "LS_BUF_EN";
 	};
 };
+
+&i2c2 {
+	pmic@15 {
+	    compatible = "ti,lm5066h1";
+	    reg = <0x15>;
+	    shunt-resistor-micro-ohms = <250>;
+	    ti,current-limit-microvolt = <25000>;
+	    ti,adc-full-scale-ratio = <2>;
+	};
+};
