@@ -8,10 +8,33 @@
 #include "am335x-bone-common.dtsi"
 #include "am335x-boneblack-common.dtsi"
 #include "am335x-boneblack-hdmi.dtsi"
+#include <dt-bindings/input/input.h>
 
 / {
 	model = "TI AM335x BeagleBone Black";
 	compatible = "ti,am335x-bone-black", "ti,am335x-bone", "ti,am33xx";
+
+	gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wake_button_pins>;
+
+		wake-button {
+			label = "wake";
+			linux,code = <KEY_WAKEUP>;
+			gpios = <&gpio0 26 GPIO_ACTIVE_LOW>;	/* P8_14 */
+			wakeup-source;
+			debounce-interval = <10>;
+		};
+	};
+};
+
+&am33xx_pinmux {
+	wake_button_pins: wake-button-pins {
+		pinctrl-single,pins = <
+			AM33XX_PADCONF(AM335X_PIN_GPMC_AD10, PIN_INPUT_PULLUP, MUX_MODE7)	/* gpmc_ad10.gpio0_26 */
+		>;
+	};
 };
 
 &cpu0_opp_table {
